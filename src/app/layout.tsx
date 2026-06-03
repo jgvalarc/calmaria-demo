@@ -1,38 +1,25 @@
-import type { Metadata } from 'next'
-import { Analytics } from '@vercel/analytics/react'
-import Nav from '@/components/layout/Nav'
-import Footer from '@/components/layout/Footer'
-import {
-  SITE_DESCRIPTION,
-  SITE_LOCALE,
-  SITE_NAME,
-  SITE_TAGLINE,
-  SITE_URL,
-} from '@/lib/constants'
+import type { Metadata, Viewport } from 'next'
+import { Nunito } from 'next/font/google'
 import './globals.css'
 
-const SITE_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`
+const nunito = Nunito({
+  subsets: ['latin'],
+  variable: '--font-nunito',
+  weight: ['400', '600', '700', '800', '900'],
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
-  alternates: { canonical: '/' },
+  title: 'Calmaria — Protótipo',
+  description: 'App de autorregulação para crianças com TEA.',
   robots: { index: false, follow: false },
-  openGraph: {
-    type: 'website',
-    locale: SITE_LOCALE,
-    url: '/',
-    siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
-  twitter: {
-    card: 'summary',
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 export default function RootLayout({
@@ -42,12 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body className="font-body antialiased">
-        <Nav />
-        <main>{children}</main>
-        <Footer />
-        <Analytics />
-      </body>
+      <body className={nunito.variable}>{children}</body>
     </html>
   )
 }
